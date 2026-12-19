@@ -20,6 +20,104 @@ body[data-mode=rotate]{--teal:#8b430f;--mint:#fff1df;--target:#934411;--accentBo
 @media(max-width:840px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'models' 'move' 'graph';gap:9px}.plot{height:clamp(315px,58vw,523px)}.masthead{padding:9px 10px;gap:8px}.brand{gap:8px}.brandmark{width:44px;height:44px}.masthead .credit{font-size:.72rem}.masthead .eyebrow{font-size:.72rem}.modeconcept{margin:0}.toolbar{padding:5px 8px;gap:6px 10px}.forms{margin-top:6px;grid-template-columns:repeat(var(--model-count,4),minmax(0,1fr))}.model{padding:3px 2px;gap:3px}.model small{display:none}.modelnum{flex-basis:24px}.book{margin-top:6px;padding:5px 8px}.book .ref{display:block;margin:0;font-size:.71rem}.book h3{display:none}.ctlgroups{display:flex;gap:6px}.ctrlset{flex:1}.rule,.lesson-note{margin-top:7px;padding:5px 7px}.bar{padding-block:4px}.coords{padding-inline:8px}}
 @media(max-width:520px){.masthead{align-items:flex-start}.brandmark,.model .word,.model>span:last-child{display:none}.masthead h1{font-size:1.42rem}.masthead .eyebrow{margin-bottom:3px}.masthead .credit{font-size:.64rem}.masthead .presentation{gap:4px}.masthead .screen{font-size:.7rem;padding:3px 6px;min-height:44px;gap:4px}.masthead .screen svg{width:14px}.toolbar{column-gap:6px}.modepicker{justify-content:space-between;width:100%;font-size:.82rem}.selectwrap select{min-width:115px}.common{font-size:.75rem}.modeconcept{font-size:.72rem;flex:1;min-width:0}.segments button{font-size:.8rem}.bar h2{font-size:1rem}.status{padding-inline:7px}.legend{font-size:.68rem;gap:5px}.swatch{margin-inline-end:2px;width:12px}.coords table{font-size:.79rem}}
 @media(prefers-reduced-motion:reduce){button:active{scale:none}}
+
+/* ===== v2: إعادة تصميم بصرية (ألوان زاهية مثل الفيديو التوضيحي) — لا تغيير في المنطق ===== */
+:root{
+ --ink:#12303c;--muted:#4c6a74;--line:#d9ecec;--white:#fff;
+ --teal:#009e8c;--teal2:#00b8a3;--mint:#e2f7f3;
+ --blue:#1e88e5;--blueFill:rgba(66,165,245,.42);
+ --orange:#f58220;--orangeFill:rgba(245,130,32,.45);
+ --target:#e56f0e;--accentBorder:#f2b27c;--accentFill:var(--orangeFill);
+ --source:#1565c0;--guide:#7b3fa0;--guideFill:rgba(123,63,160,.14);
+ --statusInk:#075e52;
+}
+body[data-mode=reflect],body[data-mode=rotate]{
+ --teal:#009e8c;--mint:#e2f7f3;--target:#e56f0e;--accentBorder:#f2b27c;
+ --accentFill:var(--orangeFill);--statusInk:#075e52;--guide:#7b3fa0;
+ --guideFill:rgba(123,63,160,.14);--source:#1565c0;
+}
+body{background:
+ radial-gradient(900px 480px at 95% -10%,#c9f2e9 0,transparent 55%),
+ radial-gradient(800px 460px at -5% 0,#ffe3c4 0,transparent 50%),
+ linear-gradient(180deg,#eefaf7,#e8f4f2)}
+main{padding-top:14px}
+.masthead{border-radius:22px;padding:16px 22px;margin-bottom:12px;
+ background:linear-gradient(115deg,#00897b 0,#00a99a 55%,#00b8c4 100%);
+ box-shadow:0 10px 26px rgba(0,137,123,.28)}
+.brandmark{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:16px}
+.masthead .eyebrow{color:#d7fff4}
+.masthead .credit{color:#eafffa;font-weight:700}
+.masthead .screen{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);border-radius:12px}
+.masthead .screen:hover{background:rgba(255,255,255,.3)}
+.toolbar{border-radius:18px;border:1px solid var(--line);padding:10px 14px;margin-bottom:12px;
+ box-shadow:0 6px 18px rgba(18,80,90,.08)}
+.modepicker{font-size:.95rem}
+.selectwrap select{background:var(--mint);border:2px solid #8fd8ca;border-radius:12px;color:#00796b;min-height:50px;font-size:1rem}
+.modebuttons{display:flex;gap:8px;flex-wrap:wrap}
+.modebtn{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 18px;border-radius:14px;
+ border:2px solid var(--line);background:#fff;font-weight:700;font-size:1.02rem;color:var(--ink);
+ box-shadow:0 3px 10px rgba(18,80,90,.07);transition:all .15s}
+.modebtn .ic{font-family:Arial,sans-serif;font-size:1.25rem;color:var(--teal)}
+.modebtn small{display:block;font-size:.68rem;font-weight:400;color:var(--muted);line-height:1.2}
+.modebtn:hover{border-color:#8fd8ca;transform:translateY(-1px)}
+.modebtn[aria-pressed=true]{background:linear-gradient(120deg,#00a99a,#00bfa5);border-color:#00a99a;color:#fff;
+ box-shadow:0 8px 20px rgba(0,169,154,.38)}
+.modebtn[aria-pressed=true] .ic,.modebtn[aria-pressed=true] small{color:#eafffa}
+.common{min-height:52px;border-radius:14px;padding:6px 18px;font-size:.95rem;color:#fff;border:0;
+ background:linear-gradient(120deg,#fb8c00,#f58220);box-shadow:0 8px 20px rgba(245,130,32,.35)}
+.common svg{color:#fff}
+.common:hover{filter:brightness(1.06)}
+.common[aria-pressed=true]{background:linear-gradient(120deg,#e56f0e,#d95f02);color:#fff;border:0;
+ box-shadow:0 8px 22px rgba(217,95,2,.45),inset 0 0 0 2px rgba(255,255,255,.55)}
+.card{border-radius:20px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(18,80,90,.09)}
+.card h2{color:#0b4f45}
+.control,.models{padding:16px}
+.model{min-height:52px;border-radius:13px;border:2px solid var(--line);background:#fbfefe}
+.model:hover{border-color:#8fd8ca}
+.model[aria-pressed=true]{background:linear-gradient(120deg,#e2f7f3,#d3f2ec);border:2px solid #00a99a;color:#00695c;
+ box-shadow:0 5px 14px rgba(0,169,154,.18)}
+.modelnum{border-radius:10px;background:#e2f7f3;color:#00796b}
+.model[aria-pressed=true] .modelnum{background:linear-gradient(120deg,#00a99a,#00bfa5);color:#fff}
+.book{background:linear-gradient(160deg,#fff7ec,#ffefdb);border:1px solid #f6d9ae;border-radius:14px;padding:11px 12px}
+.book h3{color:#9a5a12}
+.dir{border:2px solid var(--line);border-radius:13px;background:#fbfefe}
+.arrow{color:#f58220}
+.num{border:2px solid #a8ddd2;border-radius:10px}
+.num:focus{border-color:#00a99a;outline:3px solid rgba(0,169,154,.25)}
+.command{min-height:52px;border-radius:13px;border:2px solid var(--line);font-size:.95rem;background:#fff}
+.command:hover{background:#f2fbf9;border-color:#8fd8ca}
+.command.primary{color:#fff;border:0;background:linear-gradient(120deg,#00a99a,#00bfa5);
+ box-shadow:0 8px 20px rgba(0,169,154,.35)}
+.command.primary:hover{background:linear-gradient(120deg,#009e8c,#00a99a);filter:brightness(1.05)}
+.segments button{min-height:52px;border:2px solid var(--line);border-radius:13px;background:#fbfefe}
+.segments button:hover{border-color:#8fd8ca}
+.segments button[aria-pressed=true]{background:linear-gradient(120deg,#00a99a,#00bfa5);color:#fff;border:2px solid #00a99a;
+ box-shadow:0 6px 16px rgba(0,169,154,.3)}
+.bar{background:linear-gradient(180deg,#f4fcfa,#eaf7f3);padding:11px 16px}
+.legend{font-size:.82rem;color:var(--ink)}
+.swatch{width:18px;height:13px;border-radius:4px}
+.swatch.initial{background:var(--blueFill);border:2px solid var(--blue)}
+.swatch.final{background:var(--orangeFill);border:2px solid var(--orange)}
+.swatch.guide{border-top:3px dashed var(--guide)}
+.plot{background:radial-gradient(700px 420px at 50% 40%,#ffffff 0,#f4fbfa 100%)}
+.gridlight{stroke:#e3efec}
+.gridmark{stroke:#cfe4e0}
+.axes{stroke:#33565f;stroke-width:2}
+.plot .original .outline{fill:var(--blueFill);stroke:var(--blue);stroke-width:2.6;stroke-dasharray:none}
+.plot .original.baseline .outline{stroke-width:3}
+.plot .original circle{fill:var(--blue);stroke:#fff;stroke-width:1.5}
+.plot .original .pointlabel{fill:var(--source)}
+.plot .moving .outline{fill:var(--orangeFill);stroke:var(--orange);stroke-width:3.2}
+.plot .moving circle{fill:var(--orange);stroke:#fff;stroke-width:1.8}
+.plot .moving .pointlabel{fill:#c75b06}
+.pointlabel{font-size:17px}
+.status{background:linear-gradient(90deg,#e2f7f3,#eaf7f3);border-top:1px solid #cdeae2;font-size:.95rem;padding:10px 16px}
+.rule,.lesson-note{background:linear-gradient(160deg,#e2f7f3,#d8f3ee);border:1px solid #a8ddd2;border-radius:13px;padding:10px 12px}
+.coords summary{color:#00796b}
+.coords th{color:#00796b}
+@media(max-width:840px){.modebuttons{width:100%}.modebtn{flex:1;justify-content:center;padding-inline:8px}.common{flex:1;justify-content:center}}
+@media(max-width:520px){.modebtn small{display:none}.modebtn{font-size:.92rem;min-height:48px}}
+
 </style>
 </head>
 <body data-mode="translate">
@@ -33,6 +131,7 @@ body[data-mode=rotate]{--teal:#8b430f;--mint:#fff1df;--target:#934411;--accentBo
   <svg class="blueprint" viewBox="0 0 330 240" aria-hidden="true"><defs><pattern id="heroGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#7fcae0" stroke-opacity=".7"/></pattern></defs><rect width="330" height="240" fill="url(#heroGrid)"/><path d="M39 132L104 70L123 171Z" fill="#69e0bf22" stroke="#70ead0" stroke-width="3"/><path d="M146 132L201 83L236 155Z" fill="#f1b3ff17" stroke="#e8b3ff" stroke-width="3"/><path d="M208 68Q267 54 265 118M259 111L265 120L270 110" fill="none" stroke="#ffd598" stroke-width="3" stroke-dasharray="5 5"/></svg>
  </header>
  <div class="toolbar">
+  <div class="modebuttons" role="group" aria-label="اختر التحول الهندسي"><button type="button" class="modebtn" data-modebtn="translate" aria-pressed="true"><span class="ic" aria-hidden="true">⇄</span><span>انسحاب<small>Translation</small></span></button><button type="button" class="modebtn" data-modebtn="reflect" aria-pressed="false"><span class="ic" aria-hidden="true">◫</span><span>انعكاس<small>Reflection</small></span></button><button type="button" class="modebtn" data-modebtn="rotate" aria-pressed="false"><span class="ic" aria-hidden="true">↻</span><span>دوران<small>Rotation</small></span></button></div>
   <label class="modepicker" for="mode">اختر التحول الهندسي <span class="selectwrap"><select id="mode"><option value="translate">الانسحاب</option><option value="reflect">الانعكاس</option><option value="rotate">الدوران</option></select></span></label>
   <button id="common" type="button" class="common" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19L11 4L16 19ZM5 19H18M16 7L22 19H18" stroke-linejoin="round"/></svg><span>جرّب نفس الشكل</span></button>
   <p class="modeconcept" id="concept"></p>
@@ -557,5 +656,19 @@ License: GPL-3+
 License-Reference: /usr/share/common-licenses/GPL-3
 
 -->
+
+<script>
+/* v2: مزامنة أزرار التحولات الكبيرة مع قائمة الاختيار الأصلية دون تغيير أي منطق */
+(function(){
+ var sel=document.getElementById('mode');
+ var btns=[].slice.call(document.querySelectorAll('[data-modebtn]'));
+ function sync(){btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.modebtn===sel.value));});}
+ btns.forEach(function(b){b.addEventListener('click',function(){
+   if(sel.value!==b.dataset.modebtn){sel.value=b.dataset.modebtn;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+   sync();
+ });});
+ sel.addEventListener('change',sync);sync();
+})();
+</script>
 </body>
 </html>
